@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SNK Billing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: Arial; padding: 15px; background:#f2f2f2; }
+    h2 { text-align:center; }
+    input, button {
+      width: 100%; padding: 10px; margin: 6px 0;
+      font-size: 16px;
+    }
+    button { background: green; color: white; border: none; }
+    .box { background: white; padding: 15px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+
+<h2>SNK Billing App</h2>
+
+<div class="box">
+  <input id="item" placeholder="Item name">
+  <input id="qty" type="number" placeholder="Quantity">
+  <input id="price" type="number" placeholder="Price">
+  <input id="gst" type="number" placeholder="GST %">
+
+  <button onclick="bill()">Generate Bill</button>
+
+  <h3 id="out"></h3>
+</div>
+
+<script>
+function bill(){
+  let q = qty.value;
+  let p = price.value;
+  let g = gst.value;
+  let total = q * p;
+  let gstAmt = total * g / 100;
+  let grand = total + gstAmt;
+
+  out.innerHTML =
+    "Item: " + item.value + "<br>" +
+    "Total: ₹" + total + "<br>" +
+    "GST: ₹" + gstAmt + "<br>" +
+    "<b>Grand Total: ₹" + grand + "</b>";
+}
+</script>
+
+</body>
+</html>
